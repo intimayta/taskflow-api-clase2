@@ -61,16 +61,21 @@ export const usersController = {
  res.status(500).json({ error: "Error al actualizar el usuario" });
  }
  },
+
+
  // DELETE /api/users/:id — Elimina un usuario
  async remove(req: Request, res: Response): Promise<void> {
- try {
+ 
+    try {
  await usersService.remove(req.params.id as string);
  res.status(204).send(); // 204 = No Content (éxito sin body)
  } catch (error: any) {
+
  if (error?.code === 'P2025') {
  res.status(404).json({ error: "Usuario no encontrado" });
  return;
  }
+ 
  res.status(500).json({ error: "Error al eliminar el usuario" });
  }
  },
