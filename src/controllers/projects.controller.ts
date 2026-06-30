@@ -22,6 +22,8 @@ export const projectsController = {
  res.status(500).json({ error: "Error al obtener el proyecto" });
  }
  },
+ 
+ //crear
  async create(req: Request, res: Response): Promise<void> {
  try {
  const { name, description, ownerId } = req.body as CreateProjectDto;
@@ -41,6 +43,7 @@ export const projectsController = {
  res.status(500).json({ error: "Error al crear el proyecto" });
  }
  },
+ //actualizar
  async update(req: Request, res: Response): Promise<void> {
  try {
  const { name, description } = req.body as UpdateProjectDto;
@@ -55,6 +58,7 @@ description });
  res.status(500).json({ error: "Error al actualizar el proyecto" });
  }
  },
+
  async remove(req: Request, res: Response): Promise<void> {
  try {
  await projectsService.remove(req.params.id as string);
