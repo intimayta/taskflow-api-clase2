@@ -1,4 +1,6 @@
 import express, { Application, Request, Response } from 'express';
+import swaggerUi from 'swagger-ui-express';
+import swaggerSpec from './config/swagger';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import healthRouter from './routes/health';
@@ -25,6 +27,12 @@ app.get('/', (req: Request, res: Response) => {
  },
  });
 });
+app.use(
+  '/api',
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec)
+);
+
 app.use((req: Request, res: Response) => {
  res.status(404).json({ error: "Ruta no encontrada", path: req.path });
 });
