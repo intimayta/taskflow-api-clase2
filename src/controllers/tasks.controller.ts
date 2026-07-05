@@ -4,9 +4,11 @@ import { CreateTaskDto, UpdateTaskDto } from '../types/task.types';
 export const tasksController = {
  async getByProject(req: Request, res: Response): Promise<void> {
  try {
+
+    
  const tasks = await tasksService.findByProject(
  req.params.projectId  as string,
- req.query.status as string | undefined
+ req.query.status as string | undefined  
  );
  res.json({ data: tasks, count: tasks.length });
  } catch (e: any) { res.status(e?.status ?? 500).json({ error: e?.message });
