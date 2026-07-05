@@ -5,9 +5,9 @@ export const errorMiddleware = (
     _req: Request,
     res: Response,
     _next: NextFunction
-): void => {
+): void => {  
     console.error('Error no manejado:', error);
-    // Si el error tiene status personalizado (como los que lanzamos en los services)
+    // Si el rror tiene status personalizado (como los que lanzamos en los services)
     if (error?.status) {
         res.status(error.status).json({ error: error.message });
         return;

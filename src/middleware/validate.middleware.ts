@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { ZodSchema } from 'zod';
-// Recibe un schema Zod y retorna un middleware que valida el request
+// Recibe un schema Zod y retorna un middleware que valida el 
 export const validate = (schema: ZodSchema) =>
     (req: Request, res: Response, next: NextFunction): void => {
         const result = schema.safeParse({
