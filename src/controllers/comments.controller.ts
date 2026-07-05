@@ -5,6 +5,7 @@ export const commentsController = {
  async getByTask(req: Request, res: Response): Promise<void> {
  try {
  const comments = await commentsService.findByTask(req.params.taskId as string);
+ 
  res.json({ data: comments, count: comments.length });
  } catch (e: any) { res.status(e?.status ?? 500).json({ error: e?.message });
 }
